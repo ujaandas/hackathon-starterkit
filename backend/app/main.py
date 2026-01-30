@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.api.items import router as items_router
 
 app = FastAPI(title="Hackathon API")
 
@@ -8,6 +9,4 @@ def health():
     return {"status": "ok"}
 
 
-@app.get("/hello/{name}")
-def hello(name: str):
-    return {"message": f"Hello, {name}!"}
+app.include_router(items_router, prefix="/api/items", tags=["items"])
