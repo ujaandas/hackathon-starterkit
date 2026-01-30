@@ -1,26 +1,26 @@
+from sqlmodel import Session, select
 from .models import User
 
-_fake_users: list[User] = [
-    User(id=1, name="Alice", email="alice@example.com"),
-    User(id=2, name="Bob", email="bob@example.com"),
-]
+
+def list_users(session: Session):
+    return session.exec(select(User)).all()
 
 
-def list_users() -> list[User]:
-    return _fake_users
+def get_user(user_id: int, session: Session):
+    return session.get(User, user_id)
 
 
-def get_user(user_id: int) -> User | None:
-    return next((u for u in _fake_users if u.id == user_id), None)
-
-
-def create_user(user: User) -> User:
-    _fake_users.append(user)
+def create_user(user: User, session: Session):
+    session.add(user)
+    session.commit()
+    session.refresh(user)
     return user
 
 
-def delete_user(user_id: int) -> bool:
-    global _fake_users
-    before = len(_fake_users)
-    _fake_users = [u for u in _fake_users if u.id != user_id]
-    return len(_fake_users) < before
+def delete_user(user_id: int, session: Session):
+    user = session.get(User, user_id)
+    if not user:
+        return False
+    session.delete(user)
+    session.commit()
+    return True
