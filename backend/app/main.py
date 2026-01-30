@@ -1,5 +1,6 @@
 from fastapi import FastAPI
-from app.api.items import router as items_router
+from app.users.routes import router as users_router
+from app.accounts.routes import router as accounts_router
 
 app = FastAPI(title="Hackathon API")
 
@@ -9,4 +10,5 @@ def health():
     return {"status": "ok"}
 
 
-app.include_router(items_router, prefix="/api/items", tags=["items"])
+app.include_router(users_router, prefix="/api/users", tags=["users"])
+app.include_router(accounts_router, prefix="/api/accounts", tags=["accounts"])
