@@ -1,3 +1,4 @@
+from app.auth.service import hash_password
 from sqlmodel import Session, select
 from .models import User
 
@@ -11,6 +12,7 @@ def get_user(user_id: int, session: Session):
 
 
 def create_user(user: User, session: Session):
+    user.password_hash = hash_password(user.password_hash)
     session.add(user)
     session.commit()
     session.refresh(user)
