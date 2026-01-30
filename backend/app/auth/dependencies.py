@@ -1,9 +1,10 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-from jwt import decode, InvalidTokenError
+from jwt import InvalidTokenError, decode
 from sqlmodel import Session
-from app.database import get_session
+
 from app.config import settings
+from app.database import get_session
 from app.users.models import User
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")

@@ -1,13 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException
-from sqlmodel import Session, select
-from app.database import get_session
 from fastapi.security import OAuth2PasswordRequestForm
+from sqlmodel import Session, select
+
 from app.auth.models import SignupRequest, Token
 from app.auth.service import (
     authenticate_user,
     create_access_token,
     hash_password,
 )
+from app.database import get_session
 from app.users.models import User
 
 router = APIRouter()

@@ -1,7 +1,9 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 import jwt
 from pwdlib import PasswordHash
 from sqlmodel import Session, select
+
 from app.config import settings
 from app.users.models import User
 
@@ -27,7 +29,7 @@ def authenticate_user(session: Session, email: str, password: str):
 
 def create_access_token(data: dict, expires_minutes: int | None = None):
     to_encode = data.copy()
-    expire = datetime.now(timezone.utc) + timedelta(
+    expire = datetime.now(UTC) + timedelta(
         minutes=expires_minutes or settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
     to_encode.update({"exp": expire})

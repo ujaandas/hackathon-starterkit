@@ -1,5 +1,7 @@
-from app.auth.service import hash_password
 from sqlmodel import Session, select
+
+from app.auth.service import hash_password
+
 from .models import User
 
 
